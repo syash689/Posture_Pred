@@ -45,17 +45,6 @@ Real-time Feedback → Frontend Display
 
 ---
 
-
-## ⚙️ Tech Stack
-
-**Frontend:** HTML, CSS, JavaScript
-
-**Backend:** Django , OpenCV, MediaPipe
-
-**Machine Learning:** XGBoost, NumPy, Pandas
-
----
-
 ## 🧪 Model Details
 
 | Parameter | Value |
