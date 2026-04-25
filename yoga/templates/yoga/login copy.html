@@ -1,0 +1,67 @@
+<!-- {% extends "yoga/base.html" %}
+{% block title %}Login - Yoga AI{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-md mx-auto bg-white shadow-md rounded-lg p-8">
+  <h2 class="text-2xl font-bold text-center text-green-600 mb-6">Login</h2>
+  <form method="POST" class="space-y-4">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" class="w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+    <input type="password" name="password" placeholder="Password" class="w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+    <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">Login</button>
+  </form>
+  <p class="text-center mt-4 text-sm">Don't have an account? 
+    <a href="{% url 'yoga:signup' %}" class="text-green-600 hover:underline">Sign Up</a>
+  </p>
+</div>
+{% endblock %} -->
+
+
+{% extends "yoga/base.html" %}
+{% block title %}Login - Yoga AI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-green-50 py-12 px-4">
+  <div class="w-full max-w-md bg-white shadow-lg rounded-xl p-8 space-y-6">
+    <h2 class="text-3xl font-extrabold text-center text-green-600">Welcome Back</h2>
+    <p class="text-center text-gray-500">Login to your Yoga AI account</p>
+    
+    {% if form.errors %}
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-4">
+        Please fix the errors below.
+      </div>
+    {% endif %}
+
+    <form method="POST" class="space-y-4">
+      {% csrf_token %}
+      
+      <div>
+        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username <span class="text-red-500">*</span></label>
+        <input type="text" name="username" id="username" value="{{ form.username.value }}" placeholder="Enter your username" 
+               class="w-full border border-gray-300 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+        {% if form.username.errors %}
+          <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password <span class="text-red-500">*</span></label>
+        <input type="password" name="password" id="password" placeholder="Enter your password" 
+               class="w-full border border-gray-300 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+        {% if form.password.errors %}
+          <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition duration-200 shadow-md">
+        Login
+      </button>
+    </form>
+
+    <div class="text-center mt-4 text-sm text-gray-500">
+      Don't have an account? 
+      <a href="{% url 'yoga:signup' %}" class="text-green-600 font-medium hover:underline">Sign Up</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "yoga/base.html" %}
+{% block title %}Profile - Yoga AI{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+  <!-- Left Panel: User Info -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex flex-col items-center">
+      <img src="{% if user.profile.avatar %}{{ user.profile.avatar.url }}{% else %}https://via.placeholder.com/128x128?text=No+Image{% endif %}" alt="Profile Picture" class="w-32 h-32 rounded-full mb-4 object-cover border-2 border-gray-200">
+      <h2 class="text-2xl font-semibold mb-1">{{ user.get_full_name|default:user.username }}</h2>
+      <p class="text-gray-600 mb-2">{{ user.email }}</p>
+      {% if user.profile.bio %}
+        <p class="text-gray-500 text-sm mb-2">{{ user.profile.bio }}</p>
+      {% endif %}
+      {% if user.profile.date_of_birth %}
+        <p class="text-gray-500 text-sm mb-2">Born: {{ user.profile.date_of_birth|date:"M d, Y" }}</p>
+      {% endif %}
+      {% if user.profile.medical_condition %}
+        <div class="text-gray-500 text-sm mb-4 p-2 bg-yellow-50 rounded">
+          <strong>Medical Notes:</strong> {{ user.profile.medical_condition }}
+        </div>
+      {% endif %}
+      <div class="flex space-x-4">
+        <a href="{% url 'yoga:edit_profile' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition duration-200">Edit Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Panel
+  <div class="bg-white shadow rounded-lg p-6 mt-8">
+    <h3 class="text-xl font-semibold text-gray-900 mb-4">Your Yoga Stats</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="text-center">
+        <div class="text-2xl font-bold text-green-600">0</div>
+        <p class="text-sm text-gray-600">Total Sessions</p>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-blue-600">0%</div>
+        <p class="text-sm text-gray-600">Avg Accuracy</p>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-purple-600">0 hrs</div>
+        <p class="text-sm text-gray-600">Total Time</p>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-orange-600">0 days</div>
+        <p class="text-sm text-gray-600">Best Streak</p>
+      </div>
+    </div>
+    <div class="mt-4 text-center border-t pt-4">
+      <div class="text-lg font-bold text-indigo-600">0s</div>
+      <p class="text-sm text-gray-600">Longest Correct Pose Time</p>
+    </div>
+  </div> -->
+
+  <!-- Middle Panel: Calendar -->
+  <!-- Calendar Section -->
+<div class="bg-white shadow rounded-lg p-6 mt-8">
+  <a href="?month={{ prev_month.month }}&year={{ prev_month.year }}"
+     class="text-green-600 font-bold text-lg hover:text-green-800 " >
+     ⬅️
+  </a>
+  <a href="?month={{ next_month.month }}&year={{ next_month.year }}"
+     class="text-green-600 font-bold text-lg hover:text-green-800 float-right  ">
+     ➡️
+  </a>
+  <h3 class="text-xl font-bold text-center text-green-600 mb-4 ">
+    {{ month_name }} {{ year }}
+  </h3>
+
+  <!-- Weekday Labels -->
+  <div class="grid grid-cols-7 text-center font-semibold text-gray-700 mb-2">
+    <div>Sun</div><div>Mon</div><div>Tue</div>
+    <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+
+  <!-- Calendar Grid -->
+ <div class="grid grid-cols-7 gap-2 text-center">
+    {% for day in calendar_days %}
+      <div class="p-3 rounded-lg text-sm font-medium
+        {% if not day.in_month %} text-gray-400 {% endif %}
+        {% if day.future %} bg-gray-200 text-gray-400 {% endif %}
+        {% if day.practiced %} bg-green-400 text-white {% endif %}
+        {% if day.is_today %} border-2 border-blue-500 {% endif %}
+      ">
+        {{ day.label }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+  <!-- End Calendar Section -->
+
+  <!-- Right Panel: Stats & Analytics -->
+ <!-- <div class="bg-white shadow rounded-lg p-6">
+    <h3 class="text-xl font-bold mb-4 text-center">Stats & Analytics</h3>
+    <div class="space-y-4">
+      <div class="bg-gray-50 p-4 rounded-lg border text-center">
+        <h4 class="text-lg font-semibold">{{ total_sessions }}</h4>
+        <p class="text-gray-600">Total Sessions</p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg border text-center">
+        <h4 class="text-lg font-semibold">{{ longest_streak }} days</h4>
+        <p class="text-gray-600">Longest Streak</p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg border text-center">
+        <h4 class="text-lg font-semibold">{{ total_hours }} hrs</h4>
+        <p class="text-gray-600">Practice Time</p>
+      </div>
+    </div>
+  </div> -->
+
+              <div class="bg-white shadow rounded-lg p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">Stats & Analytics</h3>
+                <div class="space-y-4">
+                    
+                    <!-- Total Sessions -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200 text-center">
+                        <h4  id="totalSessions" class="text-3xl font-bold text-blue-700">{{ total_sessions }}</h4>
+                        <p class="text-gray-700 font-medium">Total Sessions</p>
+                    </div>
+                    
+                    <!-- Average Accuracy -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200 text-center">
+                        <h4 id="avgAccuracy" class="text-3xl font-bold text-green-700">{{ avg_accuracy }}%</h4>
+                        <p class="text-gray-700 font-medium">Average Accuracy</p>
+                    </div>
+                    
+                    <!-- Total Hours -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200 text-center">
+                        <h4 id="totalHours" class="text-3xl font-bold text-purple-700">{{ total_hours }} hrs</h4>
+                        <p class="text-gray-700 font-medium">Practice Time</p>
+                    </div>
+                    
+                    <!-- Longest Streak -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-4 rounded-lg border border-orange-200 text-center">
+                        <h4 id="longestStreak" class="text-3xl font-bold text-orange-700">{{ longest_streak }} days</h4>
+                        <p class="text-gray-700 font-medium">Longest Streak</p>
+                    </div>
+                    
+                    <!-- Longest Continuous Time -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-4 rounded-lg border border-indigo-200 text-center">
+                        <h4 id="longestContinuous" class="text-3xl font-bold text-indigo-700">0s</h4>
+                        <p class="text-gray-700 font-medium">Longest Correct Pose Time</p>
+                    </div>
+<!-- <h4 id="totalSessions" class="text-3xl font-bold text-blue-700">0</h4>
+<h4 id="avgAccuracy" class="text-3xl font-bold text-green-700">0%</h4>
+<h4 id="totalHours" class="text-3xl font-bold text-purple-700">0 hrs</h4>
+<h4 id="longestStreak" class="text-3xl font-bold text-orange-700">0 days</h4> -->
+
+</div>
+<script>
+// Load stats dynamically
+async function loadUserStats() {
+    try {
+        const userId = '{{ user.id }}' || null;
+        const url = userId 
+            ? `/api/yoga/user/stats/?user_id=${userId}`
+            : '/api/yoga/user/stats/';
+        
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        // Update stats
+        document.getElementById('totalSessions').textContent = data.total_sessions;
+        document.getElementById('avgAccuracy').textContent = data.avg_accuracy + '%';
+        document.getElementById('totalHours').textContent = data.total_hours + ' hrs';
+        document.getElementById('longestStreak').textContent = data.longest_streak + ' days';
+        document.getElementById('longestContinuous').textContent = data.longest_continuous_time + 's';
+        
+        // Update recent sessions
+        updateRecentSessions(data.recent_sessions);
+        
+    } catch (error) {
+        console.error('Error loading stats:', error);
+    }
+}
+
+function updateRecentSessions(sessions) {
+//     const container = document.getElementById('recentSessionsContainer');
+    
+//     if (sessions.length === 0) {
+//         container.innerHTML = '<p class="text-center text-gray-500">No sessions yet</p>';
+//         return;
+//     }
+    
+    container.innerHTML = sessions.map(session => `
+        <div class="bg-gray-50 p-4 rounded-lg border hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-lg text-gray-900">${session.pose}</h4>
+                    <p class="text-sm text-gray-600">${session.date} at ${session.time}</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold ${session.accuracy >= 80 ? 'text-green-600' : session.accuracy >= 60 ? 'text-yellow-600' : 'text-red-600'}">
+                        ${session.accuracy}%
+                    </div>
+                    <p class="text-sm text-gray-600">${session.duration}</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+// Load stats on page load
+document.addEventListener('DOMContentLoaded', loadUserStats);
+</script>
+
+{% endblock %}
